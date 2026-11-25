@@ -954,7 +954,8 @@ setInterval(function(){var el=document.getElementById('q-step-error');if(!el)ret
         const productNameNormalized = (document.querySelector('h1.product__title,.product-single__title,h1')?.innerText || document.title).toUpperCase();
         // FLAT (taflat.com.br, Nuvemshop 4204144, tema Amazonas) — base Ateliê dos Olhos (16/11/2026): só vende óculos (grau e sol), e o nome do produto é só o modelo
         // (KAOS, STEPPERS...). Tira apenas o que não é armação: lentes, estojo, cordão, limpeza, vale-presente.
-        if (/\bLENTES?\b|ESTOJO|CORD[AÃ]O|FLANELA|LIMPA|SPRAY|CASE\b|KIT LIMPEZA|VALE.?PRESENTE|GIFT/.test(productNameNormalized)) {
+        // 25/11/2026: "Óculos RB4335 Preto Lente Preta" caía no filtro de LENTE e ficava sem provador — nome com ÓCULOS/ARMAÇÃO nunca é filtrado.
+        if (!/[ÓO]CULOS|ARMA[ÇC][ÃA]O/.test(productNameNormalized) && /\bLENTES?\b|ESTOJO|CORD[AÃ]O|FLANELA|LIMPA|SPRAY|CASE\b|KIT LIMPEZA|VALE.?PRESENTE|GIFT/.test(productNameNormalized)) {
             return;
         }
         // --- CHECAGEM DE PLANO (endpoint central pl-plano-check): plano do mês estourado + interruptor ligado => esconde o provador ---
